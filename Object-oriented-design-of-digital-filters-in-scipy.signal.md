@@ -1,8 +1,8 @@
-Linear digital filtering is a classic field in scientific computing and engineering. Functionality in `scipy.signal` largely adopts the design approach and naming conventions from MATLAB. Perhaps it was a good approach for the initial stages of `scipy.signal` development, but now it seems rather dated, convoluted and hard to use, especially for people without MATLAB background.
+Digital filters design, analysis and signal filtering by means of digital filters are core functionalities of `scipy.signal`. The design approach and naming conventions there are largely adopted from MATLAB. While it was a good approach for the initial stages of `scipy.signal` development, but now it seems somewhat convoluted and hard to use, especially for people without MATLAB background.
 
-The scope of this project is to condense all functionality related to digital filters design, analysis and application (i.e. signal filtering itself) into an easy-to-use class and (probably) accompanying functions. It will involve writing new code as well as reusing (wrapping) existing functions. 
+The scope of this project is to condense all functionality related to digital filters into an easy-to-use class and (probably) accompanying functions. It will involve writing new code as well as reusing (wrapping) existing functions.
 
-By a linear digital filter we mean a single-input single-output system which implements a linear difference equation and can be fully described by its impulse response. It is also called a linear time-invariant system.
+By a linear digital filter we mean a single-input single-output system which implements a linear difference equation and can be fully described by its impulse response (also called a linear time-invariant system).
 
 The proposed design is similar to the design of `scipy.spatial.transform.Rotation` and follows "object focused" section in this [issue](https://github.com/scipy/scipy/issues/6137). The digital filter is represented by `DigitalFilter` class, which encapsulates internal representation of the filter and has the following core functionality:
 
@@ -11,12 +11,13 @@ The proposed design is similar to the design of `scipy.spatial.transform.Rotatio
     * Zeros, poles and gain: `from_zpk`/`as_zpk`.
     * Sequence of second order sections: `from_sos`/`as_sos`.
     * State-space representation matrices: `from_ss`/`as_ss` - possibly
-- Create cascade and parallel filters
+- Join filters in cascade and parallel configurations
     * To implement cascade processing we can use `__mul__` operator: `C = A * B`
     * To implement parallel processing we can use `__add__` operator: `C = A + B`
     * Multiplication by a constant (gain adjustment) should be supported too:`C = 0.5 * A + 0.5 * B`
 - Query filter properties
     * Frequency response
+    * Group delay
     * Impulse response
     * Step response
 - Filter a signal. Most likely a single method `filter` or `__call__` should be provided, but which can be supplied with additional arguments
@@ -33,5 +34,5 @@ New filter design functionality could be implemented as class (factory) methods 
 
 - Functions or methods and their arguments have good, descriptive names
 - Few entry points and good conceptual generalization
-- Arguments should be intuitive and have good default values. Maybe special "no expert usage" functions or methods should exist. For example, a user should not think how many coefficients he needs to create a good low-pass FIR filter with a given cutoff frequency. Low-pass filtering with delayed compensation should be done with a short line of code with minimum thinking. Something like that `DigitalFilter.simple_fir(cutoff=0.1).filter(x, compensate_delay=True)`
+- Arguments should be intuitive and have good default values. Maybe special "no expert usage" functions or methods should exist. For example, a user should not think how many coefficients he needs to create a reasonably good low-pass FIR filter with a given cutoff frequency. Low-pass filtering with delayed compensation should be done with a short line of code with minimum thinking. Something like that `DigitalFilter.simple_fir(cutoff=0.1).filter(x, compensate_delay=True)`
 - Consistent and logical approach to frequency specification. Probably the best idea is to accept the sampling frequency for more intuitive treatment, but set it to 1 by default which will mean that all frequencies are measured as fractions of the sampling frequency, i. e. "normalized frequency" in cycle/sample is used.
