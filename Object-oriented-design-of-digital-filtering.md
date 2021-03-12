@@ -1,6 +1,6 @@
-Digital filters design, analysis and signal filtering by means of digital filters are core functionalities of `scipy.signal`. The design approach and naming conventions there are largely adopted from MATLAB. While it was a good approach for the initial stages of `scipy.signal` development, now it seems somewhat dated, convoluted and hard to use, especially for people without MATLAB background or when simple filtering without 
+Digital filters design, analysis and signal filtering by means of digital filters are core functionalities of `scipy.signal`. The design approach and naming conventions there are largely adopted from MATLAB. While it was a good approach for the initial stages of development, now it seems somewhat dated, convoluted and hard to use, especially for people without MATLAB background or when simple filtering with minimum efforts is needed ("non expert usage").
 
-The scope of this project is to condense all functionality related to digital filters into an easy-to-use class and (probably) accompanying functions. It will involve writing new code as well as reusing (wrapping) existing functions.
+The scope of this project is to condense all functionality related to digital filters into an easy-to-use class and possibly accompanying functions. It will involve writing new code as well as reusing (wrapping) existing functions.
 
 By a linear digital filter we mean a single-input single-output system which implements a linear difference equation and can be fully described by its impulse response (also called a linear time-invariant system).
 
@@ -11,10 +11,10 @@ The proposed design is similar to the design of `scipy.spatial.transform.Rotatio
     * Zeros, poles and gain: `from_zpk`/`as_zpk`.
     * Sequence of second order sections: `from_sos`/`as_sos`.
     * State-space representation matrices: `from_ss`/`as_ss` - possibly
-- Join filters in cascade and parallel configurations
-    * To implement cascade processing we can use `__mul__` operator: `C = A * B`
-    * To implement parallel processing we can use `__add__` operator: `C = A + B`
-    * Multiplication by a constant (gain adjustment) should be supported too:`C = 0.5 * A + 0.5 * B`
+- Combining filters
+    * To join two filters in cascade we can use `__mul__` operator: `C = A * B`
+    * To join two filters in parallel we can use `__add__` operator: `C = A + B`
+    * Gain adjustment is implemented as multiplication by a constant:`C = 0.5 * A + 0.5 * B`
 - Query filter properties
     * Frequency response
     * Group delay
