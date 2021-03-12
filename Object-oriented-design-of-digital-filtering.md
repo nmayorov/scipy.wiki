@@ -4,7 +4,7 @@ The scope of this project is to condense all functionality related to digital fi
 
 By a linear digital filter we mean a single-input single-output system which implements a linear difference equation and can be fully described by its impulse response (also called a linear time-invariant system).
 
-The proposed design is similar to the design of `scipy.spatial.transform.Rotation` and follows "object focused" section in this [issue](https://github.com/scipy/scipy/issues/6137). The digital filter is represented by `DigitalFilter` class, which encapsulates internal representation of the filter and has the following core functionality:
+The proposed design is similar to the design of `scipy.spatial.transform.Rotation` and follows "object focused" section in this [issue](https://github.com/scipy/scipy/issues/6137). The digital filter is represented by `DigitalFilter` or simply `Filter` class, which encapsulates internal representation of the filter and has the following core functionality:
 
 - Initialize from and convert to commonly used representations
     * Transfer function coefficients (a and b, or denominator and numerator): `from_tf`/`as_tf`.
@@ -12,9 +12,8 @@ The proposed design is similar to the design of `scipy.spatial.transform.Rotatio
     * Sequence of second order sections: `from_sos`/`as_sos`.
     * State-space representation matrices: `from_ss`/`as_ss` - possibly
 - Combining filters
-    * To join two filters in cascade we can use `__mul__` operator: `C = A * B`
-    * To join two filters in parallel we can use `__add__` operator: `C = A + B`
-    * Gain adjustment is implemented as multiplication by a constant:`C = 0.5 * A + 0.5 * B`
+    * To combine two filters in cascade we can use `__mul__` operator: `C = A * B` also `C = 0.5 * A` - gain adjustment
+    * To combine two filters in parallel we can use `__add__` operator: `C = A + B`
 - Query filter properties
     * Frequency response
     * Group delay
@@ -28,7 +27,7 @@ The proposed design is similar to the design of `scipy.spatial.transform.Rotatio
 
 -------------
 
-More difficult subject is whether new filter design functionality should be provided or we should stick to existing functions. I think that "non expert usage" filter design functionality is clearly lacking and generally everything can be done more elegant, clean and concise, but it will require a lot of work and expert knowledge.
+More difficult subject is whether new filter design functionality should be provided or we should stick to existing functions. I think that "non expert usage" filter design functionality is clearly lacking and generally everything can be done more elegant, clean and concise, but it will require significant work and expert knowledge.
 
 New filter design functionality could be implemented as class (factory) methods or as standalone functions. For the updated filter design functionality I think we should strive for the following:
 
