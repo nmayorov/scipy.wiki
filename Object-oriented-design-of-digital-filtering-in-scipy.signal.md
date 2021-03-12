@@ -1,4 +1,4 @@
-Digital filters design, analysis and signal filtering by means of digital filters are core functionalities of `scipy.signal`. The design approach and naming conventions there are largely adopted from MATLAB. While it was a good approach for the initial stages of development, now it seems somewhat dated, convoluted and hard to use, especially for people without MATLAB background or when simple filtering with minimum efforts is needed ("non expert usage").
+Digital filters design, analysis and signal filtering are core functionalities of `scipy.signal`. The design approach and naming conventions there are largely adopted from MATLAB. While it was a good approach for the initial stages of development, now it seems somewhat dated, convoluted and hard to use, especially for people without MATLAB background or when simple filtering with minimum efforts is needed ("non expert usage").
 
 The scope of this project is to condense all functionality related to digital filters into an easy-to-use class and possibly accompanying functions. It will involve writing new code as well as reusing (wrapping) existing functions.
 
