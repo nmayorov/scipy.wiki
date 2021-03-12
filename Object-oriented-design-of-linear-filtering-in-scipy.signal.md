@@ -7,14 +7,14 @@ By a linear digital filter we mean a single-input single-output system which imp
 The proposed design is similar to the design of `scipy.spatial.transform.Rotation` and follows "object focused" section in this [issue](https://github.com/scipy/scipy/issues/6137). The digital filter is represented by `DigitalFilter` class, which encapsulates internal representation of the filter and has the following core functionality:
 
 - Initialize from and convert to commonly used representations
-    * Transfer function coefficients "a" and "b": `from_tf`/`as_tf`.
+    * Transfer function coefficients (a and b, or denominator and numerator): `from_tf`/`as_tf`.
     * Zeros, poles and gain: `from_zpk`/`as_zpk`.
     * Sequence of second order sections: `from_sos`/`as_sos`.
     * State-space representation matrices: `from_ss`/`as_ss` - possibly
 - Create cascade and parallel filters
     * To implement cascade processing we can use `__mul__` operator: `C = A * B`
     * To implement parallel processing we can use `__add__` operator: `C = A + B`
-    * Multiplication by a constant should be supported too:`C = 0.5 * A + 0.5 * B`
+    * Multiplication by a constant (gain adjustment) should be supported too:`C = 0.5 * A + 0.5 * B`
 - Query filter properties
     * Frequency response
     * Impulse response
